@@ -4,7 +4,6 @@ import com.challenge.api.model.Employee;
 import com.challenge.api.service.EmployeeService;
 import java.util.List;
 import java.util.UUID;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -52,7 +51,8 @@ public class EmployeeController {
             }
             return employee;
         } catch (Exception e) {
-            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to retrieve employee with UUID: " + uuid, e);
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR, "Failed to retrieve employee with UUID: " + uuid, e);
         }
     }
 

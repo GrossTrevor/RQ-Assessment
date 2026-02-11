@@ -13,7 +13,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     public List<Employee> getAllEmployees() {
         return employees;
     }
-    
+
     public Employee getEmployeeByUuid(UUID uuid) {
         return employees.stream()
                 .filter(employee -> employee.getUuid().equals(uuid))
@@ -36,7 +36,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         employee.setEmail(request.getEmail());
         employee.setContractHireDate(request.getContractHireDate());
         employee.setContractTerminationDate(request.getContractTerminationDate());
-        
+
         return employee;
     }
 }
