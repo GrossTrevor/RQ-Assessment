@@ -5,15 +5,19 @@ import com.challenge.api.model.EmployeeImpl;
 import com.challenge.api.model.EmployeeRequest;
 import java.util.List;
 import java.util.UUID;
+import org.springframework.stereotype.Service;
 
+@Service
 public class EmployeeServiceImpl implements EmployeeService {
 
     private List<Employee> employees;
 
+    @Override
     public List<Employee> getAllEmployees() {
         return employees;
     }
 
+    @Override
     public Employee getEmployeeByUuid(UUID uuid) {
         return employees.stream()
                 .filter(employee -> employee.getUuid().equals(uuid))
@@ -21,6 +25,7 @@ public class EmployeeServiceImpl implements EmployeeService {
                 .orElse(null);
     }
 
+    @Override
     public Employee createEmployee(Object requestBody) {
         Employee employee = new EmployeeImpl();
         EmployeeRequest request = (EmployeeRequest) requestBody;
